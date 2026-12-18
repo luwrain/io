@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BUSL-1.1
+// Copyright 2012-2026 Michael Pozhidaev <msp@luwrain.org>
 
 package org.luwrain.app.telegram.layouts;
 
@@ -30,12 +32,11 @@ public final class ComposeTextLayout extends LayoutBase
 	this.app = app;
 		this.chat = chat;
 		this.message = message;
-	this.editArea = new EditArea(editParams((params)->{
+	this.editArea = new EditArea(editParams(params -> {
 		    params.name = app.getStrings().composeTextAreaName();
 		}));
-	if (message != null && message.content != null && message.content instanceof MessageText)
+	if (message != null && message.content != null && message.content instanceof MessageText text)
 	{
-	    final MessageText text = (MessageText)message.content;
 	    	    editArea.setText(LineIterator.toArray(text.text.text));
 	}
 	setCloseHandler(closing);

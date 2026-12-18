@@ -39,7 +39,7 @@ final class Conv
 
     File attachPhoto()
     {
-	return Popups.existingFile(luwrain, strings.attachPhotoPopupPrefix(), luwrain.getFileProperty("luwrain.dir.userhome"), new String[]{"jpg", "jpeg"});
+	return Popups.existingFile(luwrain, strings.attachPhotoPopupPrefix(), new File(luwrain.getDir("~")), new String[]{"jpg", "jpeg"});
     }
 
     String messageText()

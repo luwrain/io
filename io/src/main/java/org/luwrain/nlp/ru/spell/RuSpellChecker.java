@@ -1,18 +1,5 @@
-/*
-   Copyright 2012-2022 Michael Pozhidaev <msp@luwrain.org>
-
-   This file is part of LUWRAIN.
-
-   LUWRAIN is free software; you can redistribute it and/or
-   modify it under the terms of the GNU General Public
-   License as published by the Free Software Foundation; either
-   version 3 of the License, or (at your option) any later version.
-
-   LUWRAIN is distributed in the hope that it will be useful,
-   but WITHOUT ANY WARRANTY; without even the implied warranty of
-   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-   General Public License for more details.
-*/
+// SPDX-License-Identifier: BUSL-1.1
+// Copyright 2012-2026 Michael Pozhidaev <msp@luwrain.org>
 
 package org.luwrain.nlp.ru.spell;
 
@@ -37,7 +24,7 @@ public final class RuSpellChecker implements SpellChecker
     {
 	this.langTool = new JLanguageTool(new Russian());
 	final File
-	hunspellDataDir = new File(luwrain.getFileProperty(Luwrain.PROP_DIR_DATA), "hunspell"),
+	hunspellDataDir = new File(new File(luwrain.getDir("DATA")), "hunspell"),
 	dictFile = new File(hunspellDataDir, "ru_RU.dic"),
 	affFile = new File(hunspellDataDir, "ru_RU.aff");
 	this.hunspell = new Hunspell(dictFile.getAbsolutePath(), affFile.getAbsolutePath());
